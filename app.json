@@ -3,5 +3,19 @@
     "name": "atv14",
     "slug": "atv14",
     "version": "1.0.0"
-  }
+  },
+
+  "count": 20000,
+  "next": "https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=10",
+  "previous": null,
+  "results": [
+    {
+      "id": 13700,
+      "title": "...",
+      "url": "...",
+      "image_url": "...",
+      "summary": "..."
+    }
+  ]
 }
+

@@ -1,21 +1,34 @@
-import { StatusBar } from 'expo-status-bar';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import NewsList from './Screens/NewsList';
+import NewsDetail from './Screens/NewsDetail';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="NewsList">
+        <Stack.Screen 
+          name="NewsList" 
+          component={NewsList} 
+          options={{ title: 'Últimas Notícias' }}
+        />
+        <Stack.Screen
+          name="NewsDetail"
+          component={NewsDetail}
+          options={{
+            title: "Notícia",
+            headerBackTitleVisible: false,
+            headerTintColor: "#333",
+            headerTitleStyle: {
+              fontSize: 18,
+              fontWeight: "600",
+            },
+          }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
